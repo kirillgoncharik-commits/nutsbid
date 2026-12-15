@@ -28,6 +28,7 @@
   if (location.hostname !== 'nuts.bid') return;
   const id = 'G-HETCM80ZLX';
   const key = 'nuts_analytics_consent_v1';
+  const { buildId, sourceSha, gameVersion } = document.currentScript?.dataset || {};
   let choice = null;
   let loaded = false;
   try { choice = localStorage.getItem(key); } catch (_) {}
@@ -55,6 +56,13 @@
     document.head.appendChild(tag);
   }
   if (choice === 'granted' || choice === 'denied') apply(choice);
+  window.addEventListener('cinder:boot-error', event => {
+    if (choice !== 'granted' || !['bootstrap_timeout','module_load_error'].includes(event.detail)) return;
+    window.gtag('event','game_error',{
+      game_id:'r01', build_id:buildId, source_sha:sourceSha, game_version:gameVersion,
+      distribution_channel:'web', environment:'production', stage:'loading', fatal:1, error_code:event.detail,
+    });
+  });
   window.addEventListener('cinder:analytics-choice', event => {
     if (event.detail === 'granted' || event.detail === 'denied') apply(event.detail);
   });

@@ -6,13 +6,13 @@
   <meta name="description" content="Cinder Shift 64 — a playable emergency shift on Caldera 7. Nuts Games." />
   <!-- web-channel:start -->
   <link rel="canonical" href="https://nuts.bid/games/cinder-shift/" />
-  <script  src="./game-analytics.js?v=20261109c"></script>
+  <script  src="./game-analytics.js?v=20261208" data-build-id="local.20261215T110309167Z" data-source-sha="91c4f9c316fa3664e7e2f1541d251abc53338944" data-game-version="0.8.0-alpha.19"></script>
   <!-- web-channel:end -->
   <meta name="theme-color" content="#111823" />
   <title>Cinder Shift 64 · Nuts Games</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-CAy0aEP9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CYzLu_M4.css">
+  <script type="module" crossorigin src="./assets/index-5_oNv_DP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-rPTRk_ci.css">
 </head>
 <body>
   <main id="app" class="shell">
@@ -25,20 +25,61 @@
     <section class="console" aria-label="Cinder Shift 64">
       <div id="playframe" class="playframe">
         <div id="viewport" class="viewport">
-          <div id="game" tabindex="0" role="application" data-i18n-aria="accessibility.game" aria-label="Game field"></div>
-          <div id="hud" class="hud" hidden>
-            <div class="battery"><span data-i18n="hud.battery">ENERGY</span><span id="energy-meter" role="progressbar" data-i18n-aria="accessibility.energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="energy-fill"></i></span><strong id="energy-value">100%</strong></div>
-            <strong id="hud-pressure" hidden></strong><span id="hud-objective"></span><span id="hud-score" hidden></span><span id="hud-split" class="hud-split" hidden aria-live="polite"></span><span id="hud-cell" hidden><span aria-hidden="true">◆</span><span id="hud-cell-label" data-i18n="hud.cellCarried">CORE</span></span><span id="interaction-progress" hidden></span><span id="ability-status" hidden><span id="ability-icon" class="ability-emblem" aria-hidden="true"></span><span data-i18n="hud.impulse">Impulse</span> <strong id="ability-time"></strong><i><b id="ability-fill"></b></i></span><span id="buffer-status" hidden></span><strong id="hud-room"></strong><button id="hud-pause" class="hud-pause" type="button" data-i18n-aria="accessibility.pause" aria-label="Pause">Ⅱ</button>
+          <div id="arena" class="arena">
+            <div id="game" tabindex="0" inert role="application" data-i18n-aria="accessibility.game" aria-label="Game field"></div>
+            <div id="room-death" class="room-death" role="status" hidden><strong id="room-death-reason"></strong><span id="room-death-attempts"></span></div>
+            <div id="critical-vignette" class="critical-vignette" aria-hidden="true" hidden></div>
+            <div id="transition" class="transition" data-i18n="mission.transition" hidden>ROOM TRANSFER</div>
           </div>
-          <div id="context-prompt" class="context-prompt" hidden></div>
-          <div id="critical-vignette" class="critical-vignette" aria-hidden="true" hidden></div><div id="critical-status" class="critical-status" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0v4H4zM8 18v2m8-2v2M14 7l-3 5h3l-2 5"/></svg><strong data-i18n="hud.critical">CRITICAL</strong></div>
-          <div id="transition" class="transition" data-i18n="mission.transition" hidden>ROOM TRANSFER</div>
+          <div id="hud" class="hud" hidden>
+            <div class="hud-details">
+              <div class="hud-main">
+                <div class="hud-survival">
+                  <div class="battery"><span data-i18n="hud.battery">ENERGY</span><span id="energy-meter" role="progressbar" data-i18n-aria="accessibility.energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="energy-fill"></i></span><strong id="energy-value">100%</strong></div>
+                  <strong id="hud-pressure" hidden></strong>
+                  <span id="buffer-status" hidden></span>
+                  <span id="critical-status" class="sr-only" role="status" data-i18n="hud.critical" hidden>LOW BATTERY</span>
+                </div>
+                <span id="hud-score" hidden></span>
+                <span id="hud-split" class="hud-split" hidden aria-live="polite"></span>
+                <span id="hud-cell" hidden><span aria-hidden="true">◆</span><span id="hud-cell-label" data-i18n="hud.cellCarried">CORE</span></span>
+                <span id="ability-status" hidden><span id="ability-icon" class="ability-emblem" aria-hidden="true"></span><span data-i18n="hud.impulse">Impulse</span> <strong id="ability-time"></strong><i><b id="ability-fill"></b></i></span>
+                <strong id="hud-room"><span id="hud-location"></span><span id="hud-room-code"></span></strong>
+              </div>
+              <div class="hud-instruction">
+                <span id="hud-objective" dir="auto"></span>
+                <span id="interaction-progress" hidden></span>
+                <div id="hud-notices" class="hud-notices">
+                  <div id="hud-feedback" class="hud-feedback">
+                    <span id="battery-feedback" aria-hidden="true" hidden></span>
+                    <span id="hud-reward" hidden></span>
+                  </div>
+                  <span id="context-prompt" class="context-prompt" dir="auto" hidden></span>
+                </div>
+              </div>
+            </div>
+            <button id="hud-pause" class="hud-pause" type="button" data-i18n-aria="accessibility.pause" aria-label="Pause">Ⅱ</button>
+          </div>
         </div>
         <div id="touch-controls" class="touch-controls" hidden data-i18n-aria="accessibility.touch" aria-label="Touch controls">
           <div class="directions"><button data-action="left" data-i18n-aria="accessibility.left" aria-label="Move left"><span aria-hidden="true">◀</span></button><button data-action="crouch" data-i18n-aria="accessibility.crouch" aria-label="Crouch"><span aria-hidden="true">▾</span></button><button data-action="right" data-i18n-aria="accessibility.right" aria-label="Move right"><span aria-hidden="true">▶</span></button></div>
           <div class="actions"><button id="touch-context" data-action="interact" data-i18n-aria="accessibility.interact" aria-label="Interact"><span aria-hidden="true">◎</span><span id="touch-context-label" data-i18n="touch.context">ACTION</span></button><div id="touch-ability-slot" class="control-slot"><button data-action="ability" data-i18n-aria="accessibility.ability" aria-label="Ground impulse"><span aria-hidden="true">↗</span><span data-i18n="touch.ability">IMPULSE</span></button></div><button data-action="fire" data-i18n-aria="accessibility.fire" aria-label="Fire cutter"><span aria-hidden="true">✧</span><span data-i18n="touch.fire">FIRE</span></button><button data-action="jump" class="jump" data-i18n-aria="accessibility.jump" aria-label="Jump"><span aria-hidden="true">↑</span><span data-i18n="touch.jump">JUMP</span></button></div>
         </div>
-        <div id="overlay" class="overlay boot-loading" role="dialog" aria-modal="true" aria-labelledby="screen-title"><img id="loading-art" alt="" aria-hidden="true"><div class="panel loading"><h1 id="screen-title">CINDER SHIFT 64</h1><p id="loading-label" data-i18n="loading.initial">Loading suit systems…</p><progress id="loading-progress" max="1" value="0" data-i18n-aria="accessibility.progress" aria-label="Loading resources"></progress></div></div>
+        <div id="overlay" class="overlay boot-loading" role="dialog" aria-modal="true" aria-labelledby="screen-title">
+          <div class="title-art" data-testid="menu-art" aria-hidden="true">
+            <img id="title-art-image" src="./assets/m06/menu-cfc7ef0b4f.webp" alt="" fetchpriority="high" width="1672" height="941">
+            <div id="title-art-effects"></div>
+          </div>
+          <div id="overlay-panel">
+            <section class="panel loading">
+              <header><h1 class="title-mark" id="screen-title">CINDER<span> SHIFT <b>64</b></span></h1></header>
+              <div class="loading-status">
+                <p id="loading-label" data-i18n="loading.initial">Loading suit systems…</p>
+                <progress id="loading-progress" max="1" data-i18n-aria="accessibility.progress" aria-label="Loading resources"></progress>
+              </div>
+            </section>
+          </div>
+        </div>
       </div>
       <div id="mission-footer" class="console-footer" hidden><span id="objective"></span><span id="device"></span></div>
     </section>

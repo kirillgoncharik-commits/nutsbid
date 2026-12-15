@@ -1,19 +1,43 @@
 {
-  "version": "0.8.0-alpha.18",
-  "release_id": "0.8.0-alpha.18",
+  "version": "0.8.0-alpha.19",
+  "release_id": "0.8.0-alpha.19",
   "milestone": "M-RW3",
-  "source_sha": "a3ef976931c9564cb8768fbf021373b5eed9b2a8",
+  "source_sha": "91c4f9c316fa3664e7e2f1541d251abc53338944",
   "source_dirty": false,
-  "build_id": "local.20261126T132105653Z",
-  "built_at_utc": "2026-11-26T13:21:05.653Z",
+  "build_id": "local.20261215T110309167Z",
+  "built_at_utc": "2026-12-15T11:03:09.167Z",
   "channel": "local",
-  "notes_id": "0.8.0-alpha.18",
+  "notes_id": "0.8.0-alpha.19",
   "game_id": "r01",
-  "gameplay_base_sha": "a3ef976931c9564cb8768fbf021373b5eed9b2a8",
+  "gameplay_base_sha": "91c4f9c316fa3664e7e2f1541d251abc53338944",
   "target": "web",
   "platform_status": "local_candidate",
   "stage": "M-REWORK in progress: six-room Airlock, nine-room Reactor/Archive/Cargo, Foundry and Regulator; acceptance incomplete",
+  "release_versions": {
+    "content": {
+      "campaign": "campaign-m05b3.0",
+      "worlds": "worlds-rw3.1"
+    },
+    "ruleset": {
+      "campaign": "campaign-energy-v3",
+      "trials": "energy-v2",
+      "simulation": "phaser-60hz-energy-v3",
+      "relay": "relay-energy-v2"
+    },
+    "scoring": {
+      "campaign": "campaign-arcade1",
+      "trials": "score-energy-v2",
+      "relay": "score-v1"
+    },
+    "save_schema": 1
+  },
   "files": [
+    {
+      "path": "assets/ar-BiXpKyWS.js",
+      "bytes": 89006,
+      "gzip_bytes": 23241,
+      "sha256": "df30437e65fae0c01616a42df0c3956087929d41c0b5aee2671cce29198dc121"
+    },
     {
       "path": "assets/arrival/approach.png",
       "bytes": 72606,
@@ -231,6 +255,18 @@
       "sha256": "b3336a8bf4d4c999f2793a0c35a3d8eb7670496bb6549f256d10603deeac9de6"
     },
     {
+      "path": "assets/audio/warn_load-8d64d5c996.wav",
+      "bytes": 34442,
+      "gzip_bytes": 18584,
+      "sha256": "8d64d5c996c0e3ccff9d16bd62a86079e0eb40690ac4a21cc603eac0f51b008d"
+    },
+    {
+      "path": "assets/audio/warn_steam-12035e1d40.wav",
+      "bytes": 27386,
+      "gzip_bytes": 19742,
+      "sha256": "12035e1d40ef1fbc0cddc29a8dc1ded6fcbf62944d409ef1f081204e7b9161cb"
+    },
+    {
       "path": "assets/audio/warn_turret-ca6165a33f.wav",
       "bytes": 20330,
       "gzip_bytes": 13869,
@@ -243,22 +279,28 @@
       "sha256": "3a06570e8ecac63c4be03652f21c28b9f3b210a8ac93a972fc6ab9dc50ee44a9"
     },
     {
+      "path": "assets/audio/warn_water-76341869c3.wav",
+      "bytes": 30032,
+      "gzip_bytes": 19639,
+      "sha256": "76341869c386e648e229b764b5df268b5ca263c8844d4c2152367e7d48552d34"
+    },
+    {
       "path": "assets/final-guardians.png",
       "bytes": 3087,
       "gzip_bytes": 3076,
       "sha256": "1f835d2c3dd5f13cd4d75b34c93952919fac16d77ee8e80dbc14578bc4d3192f"
     },
     {
-      "path": "assets/index-CAy0aEP9.js",
-      "bytes": 1895101,
-      "gzip_bytes": 508080,
-      "sha256": "ed97585fcd111ab9738eca990a79cd2fa26bac80d4bf1b6b047e80703a41f9aa"
+      "path": "assets/index-5_oNv_DP.js",
+      "bytes": 1990741,
+      "gzip_bytes": 544910,
+      "sha256": "b3ff0baaddfd70aed1a69760f0881bbee188fbf65bc991030820ccd54f00f58b"
     },
     {
-      "path": "assets/index-CYzLu_M4.css",
-      "bytes": 68065,
-      "gzip_bytes": 13530,
-      "sha256": "acbfd9427ed58a499d245b598442d03ecb2822ee805689d4a9959ec705eaa027"
+      "path": "assets/index-rPTRk_ci.css",
+      "bytes": 101128,
+      "gzip_bytes": 20152,
+      "sha256": "26df56297f2fe141d4856f768a3fee7e079e5369aafb2b7317ee9af0e28663b6"
     },
     {
       "path": "assets/kitchen/steam-manifold.png",
@@ -489,10 +531,28 @@
       "sha256": "d6fc131de0bdc877547d67e5c7601f94692ecffae8fd58bdb1a6031505e54c6a"
     },
     {
+      "path": "assets/world-production/ending-c02-small-world.png",
+      "bytes": 32054,
+      "gzip_bytes": 32082,
+      "sha256": "c9489cbc5a6fcd8242d68a51a05d707d9e114a2098635625d5ec927e3cba02d8"
+    },
+    {
+      "path": "assets/world-production/ending-c03-adriatic-1986.png",
+      "bytes": 31464,
+      "gzip_bytes": 31492,
+      "sha256": "f7a9cf82829fc5ddc42a20a1bc4ead9ccedae69272cc6a7972989355a00be6e5"
+    },
+    {
+      "path": "assets/world-production/ending-r01.png",
+      "bytes": 34783,
+      "gzip_bytes": 34816,
+      "sha256": "235b833e4dd4d91febfd2339092640b4423b45e5e554f872ec40cfc5405d00aa"
+    },
+    {
       "path": "assets/world-production/manifest.json",
-      "bytes": 66904,
-      "gzip_bytes": 5547,
-      "sha256": "a401701db6001fd324f175f0c5f39681219bca7fbc325124b2849a719454f33e"
+      "bytes": 68084,
+      "gzip_bytes": 5878,
+      "sha256": "d62d9a3e3584c287fc48875e2382981d4e958cf87581775e6cb6cb666345ef3c"
     },
     {
       "path": "assets/world-production/material-SW01.png",
@@ -628,23 +688,23 @@
     },
     {
       "path": "boot-guard.js",
-      "bytes": 4302,
-      "gzip_bytes": 1955,
-      "sha256": "e2c9e9c3e20d31e7e769df756190357e8a82b5cdedce5c0b0fe6caa1f815c16b"
+      "bytes": 6438,
+      "gzip_bytes": 2724,
+      "sha256": "376eceb4c9cd8ecbcc5459105c6f0124e0470b35e58f71e7fcf957b0c943c218"
     },
     {
       "path": "game-analytics.js",
-      "bytes": 3124,
-      "gzip_bytes": 1196,
-      "sha256": "5cb2c06bdbad2286ad76429cac7356c25971b4a882bc3193edc6e5f589f09a80"
+      "bytes": 3625,
+      "gzip_bytes": 1396,
+      "sha256": "059854265992ed8bc119eaf5432b581f6e75bf35f50bd70480c04bd875162e9c"
     },
     {
       "path": "index.html",
-      "bytes": 5885,
-      "gzip_bytes": 2045,
-      "sha256": "92e2a24d192c842b88e82d5b311dd8ed45348a66fb07fad241f2e8e59ab55c95"
+      "bytes": 7422,
+      "gzip_bytes": 2393,
+      "sha256": "b8d5f08da43c429ee8fc4f3d7041d8c6808bd7e309e9da36d4f6b0f92566e8d9"
     }
   ],
-  "total_bytes": 8175577,
-  "total_gzip_bytes": 5982439
+  "total_bytes": 8588801,
+  "total_gzip_bytes": 6207135
 }
