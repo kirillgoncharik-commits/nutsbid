@@ -2,14 +2,14 @@
   "version": "0.8.0-alpha.19",
   "release_id": "0.8.0-alpha.19",
   "milestone": "M-RW3",
-  "source_sha": "8d77a5bd041fa885ead2dc1175f63bfa2034c862",
+  "source_sha": "091b3486d17f5f916f47b07c4a326cb6096027e7",
   "source_dirty": false,
-  "build_id": "local.20261215T112812566Z",
-  "built_at_utc": "2026-12-15T11:28:12.566Z",
+  "build_id": "local.20261215T121606749Z",
+  "built_at_utc": "2026-12-15T12:16:06.749Z",
   "channel": "local",
   "notes_id": "0.8.0-alpha.19",
   "game_id": "r01",
-  "gameplay_base_sha": "8d77a5bd041fa885ead2dc1175f63bfa2034c862",
+  "gameplay_base_sha": "091b3486d17f5f916f47b07c4a326cb6096027e7",
   "target": "web",
   "platform_status": "local_candidate",
   "stage": "M-REWORK in progress: six-room Airlock, nine-room Reactor/Archive/Cargo, Foundry and Regulator; acceptance incomplete",
@@ -291,10 +291,10 @@
       "sha256": "1f835d2c3dd5f13cd4d75b34c93952919fac16d77ee8e80dbc14578bc4d3192f"
     },
     {
-      "path": "assets/index-iWKYwLdL.js",
-      "bytes": 1991656,
-      "gzip_bytes": 545325,
-      "sha256": "0f0c3d45c5ef6716aaa832bcf89f786f80a7211c3ee7bf1eec233245b0322e8a"
+      "path": "assets/index-CaZph_aW.js",
+      "bytes": 1993288,
+      "gzip_bytes": 545796,
+      "sha256": "d4262b98ace109bcffe65d562b4ee788b9b4db892fffe91dff65e8806f9afff3"
     },
     {
       "path": "assets/index-rPTRk_ci.css",
@@ -701,10 +701,10 @@
     {
       "path": "index.html",
       "bytes": 7422,
-      "gzip_bytes": 2392,
-      "sha256": "3e02ff1975c09ff6402d7fc4b4b144e15880ead626a5227969884663967f0812"
+      "gzip_bytes": 2393,
+      "sha256": "854dd8ebca6dca354a8bfa7f00483122887b4669352a25e26634dac146128e51"
     }
   ],
-  "total_bytes": 8589716,
-  "total_gzip_bytes": 6207549
+  "total_bytes": 8591348,
+  "total_gzip_bytes": 6208021
 }
