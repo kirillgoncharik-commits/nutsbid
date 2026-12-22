@@ -22,7 +22,7 @@ for (const code of localeOrder) {
 
 const indexable = ["en", "ru", "sq"].map((code) => {
   const route = locales[code].route;
-  return `<url><loc>https://nuts.bid${route}</loc><lastmod>2026-10-21</lastmod><changefreq>monthly</changefreq><priority>${code === "en" ? "1.0" : "0.8"}</priority></url>`;
+  return `<url><loc>https://nuts.bid${route}</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>${code === "en" ? "1.0" : "0.8"}</priority></url>`;
 }).join("") + ["/games/", "/games/cinder-shift/"].map(route => `<url><loc>https://nuts.bid${route}</loc><lastmod>2026-11-07</lastmod></url>`).join("");
 await writeFile(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexable}</urlset>`);
 await writeFile(join(dist, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /cu/\nDisallow: /la/\nDisallow: /elf/\nDisallow: /nut/\nSitemap: https://nuts.bid/sitemap.xml\n");

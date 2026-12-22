@@ -21,7 +21,6 @@
   }
 (() => {
   const config = window.__NUTS__ || {};
-  const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const consentKey = "nuts_analytics_consent_v1";
   const squirrelKey = "nuts_squirrel_seen_v1";
@@ -59,91 +58,103 @@
   if (cookie && !readConsent()) cookie.hidden = false;
   document.querySelectorAll("[data-consent]").forEach((button) => button.addEventListener("click", () => {
     const value = button.dataset.consent;
-    localStorage.setItem(consentKey, value);
+    try { localStorage.setItem(consentKey, value); } catch (_) { /* Remain opted out without storage. */ }
     if (cookie) cookie.hidden = true;
     if (value === "granted") loadAnalytics();
     else { window["ga-disable-" + gaId] = true; window.gtag("consent", "update", { analytics_storage: "denied" }); }
   }));
   loadAnalytics();
-  const analyticsSettings = document.createElement('button');
-  analyticsSettings.type = 'button'; analyticsSettings.className = 'button button-mini';
-  analyticsSettings.textContent = config.locale === 'ru' ? 'Настройки аналитики' : 'Analytics preferences';
-  analyticsSettings.addEventListener('click', () => { if (cookie) { cookie.hidden = false; cookie.querySelector('button')?.focus(); } });
-  document.querySelector('footer')?.appendChild(analyticsSettings);
-
-  const header = document.querySelector("[data-header]");
-  const syncHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 20);
-  window.addEventListener("scroll", syncHeader, { passive: true }); syncHeader();
-
-  const langTrigger = document.querySelector("[data-lang-trigger]");
-  const langMenu = document.querySelector("[data-lang-menu]");
-  langTrigger?.addEventListener("click", () => {
-    const open = langMenu?.hidden;
-    if (langMenu) langMenu.hidden = !open;
-    langTrigger.setAttribute("aria-expanded", String(Boolean(open)));
+  const settings = document.querySelector("[data-settings]");
+  settings?.addEventListener("click", () => {
+    if (cookie) { cookie.hidden = false; cookie.querySelector("button")?.focus(); }
   });
-  document.addEventListener("click", (event) => {
-    if (!langMenu || langMenu.hidden || langMenu.contains(event.target) || langTrigger?.contains(event.target)) return;
-    langMenu.hidden = true; langTrigger?.setAttribute("aria-expanded", "false");
-  });
-  document.querySelectorAll("[data-locale-link]").forEach((link) => {
-    if (window.location.hash) link.href += window.location.hash;
-    link.addEventListener("click", () => track("language_change", { from_locale: config.locale, to_locale: link.hreflang }));
-  });
-
-  const revealElements = [...document.querySelectorAll(".reveal")];
-  const showReveal = (element) => { element.classList.add("is-visible"); reveal.unobserve(element); };
-  const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (entry.isIntersecting) showReveal(entry.target);
-  }), { threshold: .08, rootMargin: "0px 0px -20px" });
-  revealElements.forEach((element) => reveal.observe(element));
-  const revealPassedContent = () => revealElements.forEach((element) => {
-    if (!element.classList.contains("is-visible") && element.getBoundingClientRect().top < window.innerHeight * 1.08) showReveal(element);
-  });
-  window.addEventListener("scroll", revealPassedContent, { passive: true });
-  requestAnimationFrame(revealPassedContent);
-
-  const eventSections = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    const kind = entry.target.dataset.trackSection;
-    track(kind === "portfolio" ? "portfolio_view" : "service_section_view", { section_id: entry.target.id });
-    eventSections.unobserve(entry.target);
-  }), { threshold: .3 });
-  document.querySelectorAll("[data-track-section]").forEach((section) => eventSections.observe(section));
-  document.querySelectorAll("[data-event]").forEach((link) => link.addEventListener("click", () => track(link.dataset.event)));
-
-  const frames = [
-    "   ,_     \\n  (o\\____ \\n   \\,-.__\\\\\n    /  /  \\/",
-    "    ,_    \\n  _(o\\___  \\n /  \\,-._\\\\\n    /  / \\/",
-    "   ,_     \\n  (o\\____  \\n   \\,-.__\\\\\n     \\  \\ \\/",
-    "    ,_   _\\n   (o\\__/  \\n  / \\,-._\\\\\n    /  / \\/"
-  ];
-  const stage = document.querySelector("[data-squirrel-stage]");
-  const squirrel = stage?.querySelector("pre");
-  let frameTimer;
-  const stopSquirrel = () => { clearInterval(frameTimer); if (stage) stage.hidden = true; };
-  const runSquirrel = (replay = false) => {
-    if (!stage || !squirrel) return;
-    if (reducedMotion && !replay) return;
-    track(replay ? "squirrel_replay" : "squirrel_intro");
-    stage.hidden = false; stage.classList.remove("is-running");
-    squirrel.textContent = frames[0];
-    requestAnimationFrame(() => stage.classList.add("is-running"));
-    let index = 0;
-    frameTimer = setInterval(() => { index = (index + 1) % frames.length; squirrel.textContent = frames[index]; }, 95);
-    window.setTimeout(stopSquirrel, replay && reducedMotion ? 1200 : 2250);
+  const menu = document.querySelector(".languages");
+  const hamburger = document.querySelector(".hamburger");
+  const nav = document.querySelector("#nav");
+  const setNav = open => {
+    hamburger?.setAttribute("aria-expanded",String(open));
+    nav?.classList.toggle("open",open);
+    if (open) menu.open = false;
   };
-  stage?.querySelector("[data-squirrel-skip]")?.addEventListener("click", stopSquirrel);
-  document.querySelector("[data-squirrel-replay]")?.addEventListener("click", () => runSquirrel(true));
-  if (!localStorage.getItem(squirrelKey)) { localStorage.setItem(squirrelKey, "1"); window.setTimeout(() => runSquirrel(false), 140); }
+  hamburger?.addEventListener("click", () => setNav(!nav.classList.contains("open")));
+  document.addEventListener("click", e => {
+    if (!menu.contains(e.target)) menu.open = false;
+    if (!hamburger?.contains(e.target)) setNav(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+    if (nav?.classList.contains("open")) { setNav(false); hamburger.focus(); }
+  });
+
+  const updateLanguageLinks = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    const suffix = target && document.querySelector("main")?.contains(target) ? location.hash : "";
+    document.querySelectorAll("[data-locale-link]").forEach(link => {link.hash = suffix;});
+  };
+  document.querySelectorAll("[data-locale-link]").forEach(link => {
+    link.addEventListener("click", () => track("language_change", {from_locale:config.locale,to_locale:link.hreflang}));
+  });
+  const openTopic = id => {
+    const topic = document.getElementById(id);
+    if (!topic?.matches("details.topic")) return;
+    document.querySelectorAll("details.topic").forEach(other => {other.open = other === topic;});
+  };
+  const syncHash = () => { openTopic(location.hash.slice(1)); updateLanguageLinks(); };
+  window.addEventListener("hashchange",syncHash);
+  syncHash();
+  document.querySelectorAll("[data-topic]").forEach(link => link.addEventListener("click", () => {
+    openTopic(link.dataset.topic);
+    track("mandate_view", {section_id:link.dataset.topic});
+  }));
+  if ("IntersectionObserver" in window) {
+    const sections = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => {
+      if (!isIntersecting) return;
+      track(target.dataset.trackSection === "portfolio" ? "portfolio_view" : "service_section_view", {section_id:target.id});
+      sections.unobserve(target);
+    }), {threshold:.12});
+    document.querySelectorAll("[data-track-section]").forEach(el => sections.observe(el));
+  }
+  document.querySelectorAll("[data-event]").forEach(link => link.addEventListener("click", () => track(link.dataset.event)));
+
+  const stage = document.querySelector("[data-squirrel-stage]");
+  if (stage) {
+    let timer;
+    const run = replay => {
+      if (reducedMotion && !replay) return;
+      clearTimeout(timer);
+      stage.hidden = false;
+      stage.classList.remove("running");
+      requestAnimationFrame(() => stage.classList.add("running"));
+      timer = setTimeout(() => {stage.hidden = true;}, reducedMotion ? 1300 : 2650);
+      track(replay ? "squirrel_replay" : "squirrel_intro");
+    };
+    document.querySelector("[data-squirrel-replay]")?.addEventListener("click", () => run(true));
+    try {
+      if (!localStorage.getItem(squirrelKey)) {
+        localStorage.setItem(squirrelKey, "1");
+        run(false);
+      }
+    } catch (_) { /* The footer replay also works with blocked storage. */ }
+  }
 
   const form = document.querySelector("[data-contact-form]");
   if (form) {
     const loadedAt = form.elements.namedItem("loadedAt");
     if (loadedAt) loadedAt.value = String(Date.now());
+    const details = form.elements.namedItem("details");
+    details.addEventListener("input", () => {
+      details.setCustomValidity(details.value.trim().length < 20 ? details.placeholder : "");
+    });
     let started = false;
     let submitting = false;
     form.addEventListener("input", () => { if (!started) { started = true; track("contact_start"); } }, { once: true });
+    const project = form.elements.namedItem("project");
+    document.querySelectorAll("[data-project]").forEach(link => link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      project.value = link.dataset.project;
+      track("brief_select", {project_type:project.value});
+    }));
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (submitting) return;
@@ -152,6 +163,7 @@
       if (!form.reportValidity()) return;
       submitting = true;
       const button = form.querySelector("button[type=submit]");
+      const buttonLabel = button.innerHTML;
       button.disabled = true; button.textContent = config.form.sending;
       const payload = Object.fromEntries(new FormData(form).entries());
       try {
@@ -159,12 +171,13 @@
         const result = await response.json().catch(() => null);
         if (!response.ok || result?.ok !== true) throw new Error(`HTTP ${response.status}`);
         status.textContent = config.form.success; form.reset();
+        loadedAt.value = String(Date.now());
         if (!payload.website) track("generate_lead", { project_type: payload.project || "unknown" });
       } catch {
         status.textContent = config.form.error; status.classList.add("is-error");
       } finally {
         submitting = false;
-        button.disabled = false; button.innerHTML = `${config.form.submit} <b>↗</b>`;
+        button.disabled = false; button.innerHTML = buttonLabel;
       }
     });
   }

@@ -1,4 +1,4 @@
-# Nuts Games website
+# Nuts.bid — independent games agency
 
 Production source for [nuts.bid](https://nuts.bid). The site is a dependency-free static build with Cloudflare Pages Functions for the contact form.
 
@@ -16,10 +16,10 @@ The local site is served at `http://localhost:4173`.
 
 ## Architecture
 
-- `src/content.mjs` — seven locale editions and interface copy.
+- `src/content.mjs` — English, Russian, Albanian and four creative editions with a plain-language commercial example, process and privacy notice.
 - `src/template.mjs` — semantic page and privacy templates.
 - `src/build.mjs` — produces `dist/`, routes, sitemap, robots and security headers.
-- `public/` — approved brand and original illustrative assets, CSS and client-side behaviour.
+- `public/` — agency cartridge and acorn, retained Nuts Games artwork, CSS and client-side behaviour. The game catalogue and independent game builds remain under `public/games/`.
 - `functions/api/contact.js` — validated, honeypot-protected inquiry delivery.
 - `workers/mailer.js` — private Cloudflare Worker used through a service binding to send inquiries to the verified mailbox.
 - `docs/source-of-truth.md` — publication-safe facts and approval gaps.
@@ -54,7 +54,9 @@ The production GA4 stream uses measurement ID `G-HETCM80ZLX`. Override it with t
 - `page_view` (GA4 config)
 - `language_change`
 - `service_section_view`
-- `portfolio_view`
+- `portfolio_view` (illustrative deal example)
+- `mandate_view` (topic shortcuts)
+- `brief_select` (category only)
 - `contact_start`
 - `generate_lead` (successful form delivery only)
 - `linkedin_click`

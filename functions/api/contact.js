@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
     `Name: ${data.name}`, `Work email: ${data.email}`, `Company: ${data.company || "—"}`, `Project: ${data.project}`,
     `Budget: ${data.budget || "—"}`, `Timeline: ${data.timeline || "—"}`, `Locale: ${data.locale || "—"}`, "", "Brief:", data.details
   ];
-  const html = `<h2>New Nuts Games inquiry</h2>${lines.map((line) => line ? `<p>${escapeHtml(line)}</p>` : "<hr>").join("")}`;
+  const html = `<h2>New Nuts.bid inquiry</h2>${lines.map((line) => line ? `<p>${escapeHtml(line)}</p>` : "<hr>").join("")}`;
   let response;
   if (env.MAILER) {
     response = await env.MAILER.fetch("https://mailer.internal/contact", {
