@@ -54,9 +54,7 @@ nav {gap:clamp(26px,3vw,54px);font-size:15px;font-weight:500;letter-spacing:-.01
 .flag {display:flex;align-items:center;gap:12px;color:inherit;font-weight:600}
 .flag::before {content:"";width:10px;height:10px;background:var(--hot);flex-shrink:0}
 .hero {display:grid;grid-template-columns:54% 46%;align-items:center;padding-block:clamp(56px,5.15vw,92px) clamp(60px,5.45vw,98px)}
-.hero h1 {font-size:clamp(62px,7.72vw,124px);line-height:.925;letter-spacing:-.066em;margin:clamp(24px,2.24vw,38px) 0 .27em -.052em}
-:is([data-locale="ru"],[data-locale="fr"]) .hero h1 {font-size:clamp(56px,7.14vw,114px);line-height:.96;letter-spacing:-.055em}
-[data-locale="de"] .hero h1 {font-size:clamp(40px,6vw,96px)}
+.hero h1 {font-size:min(7.72vw,124px);line-height:.96;letter-spacing:-.055em;margin:clamp(24px,2.24vw,38px) 0 .27em -.052em}
 .hero h1 .dot {margin-left:.012em}
 .intro {font-size:clamp(18px,1.45vw,23px);width:min(90%,26em);line-height:1.43;letter-spacing:-.025em}
 .actions {gap:clamp(20px,2.5vw,46px);flex-wrap:wrap}
@@ -196,9 +194,7 @@ form .btn {align-self:flex-start}
   .wrap {width:89%}
   .hero {grid-template-columns:1fr;gap:20px;padding:40px 0 30px}
   .product img {width:min(78%,370px)}
-  .hero h1, :is([data-locale="ru"],[data-locale="fr"]) .hero h1 {font-size:min(16.25vw,94px);margin:21px 0 20px -.045em}
-  :is([data-locale="ru"],[data-locale="fr"]) .hero h1 {font-size:min(14.8vw,88px)}
-  [data-locale="de"] .hero h1 {font-size:min(12vw,72px)}
+  .hero h1 {font-size:min(14.9vw,94px);margin:21px 0 20px -.045em}
   .intro {font-size:18px;max-width:30em}
   .pitch .actions {margin-top:24px}
   .btn {min-height:50px}
@@ -270,9 +266,12 @@ form .btn {align-self:flex-start}
 html:lang(ko) :is(p,h1,h2,h3,a) {word-break:keep-all;overflow-wrap:anywhere}
 :is(html:lang(zh),html:lang(ja),html:lang(ko)) :is(.intro,.answer p,.paths p,.steps p,.about p,.contact p,.policy p) {line-height:1.7;letter-spacing:0}
 html:lang(zh) .hero h1 {font-size:min(8.4vw,134px);line-height:1.1}
-html:lang(ja) .hero h1 {font-size:min(6.05vw,96px);line-height:1.18}
-html:lang(ko) .hero h1 {font-size:min(7.1vw,112px);line-height:1.12}
-html:lang(de) .hero h1,html:lang(es) .hero h1,html:lang(pt-BR) .hero h1 {font-size:min(6.75vw,108px);line-height:.97;letter-spacing:-.061em}
+html:lang(ja) .hero h1 {font-size:min(7.35vw,118px);line-height:1.13}
+html:lang(ko) .hero h1 {font-size:min(7.3vw,116px);line-height:1.12}
+html:lang(ru) .hero h1 {font-size:min(6vw,96px)}
+html:lang(de) .hero h1 {font-size:min(6.18vw,99px)}
+html:lang(pt-BR) .hero h1 {font-size:min(6.36vw,102px)}
+html:lang(fr) .hero h1 {font-size:min(7vw,112px)}
 html:lang(de) :is(h2,h3) {hyphens:auto;overflow-wrap:anywhere}
 :is(.paths article,.answer,.steps,.split,.shortcut,.row) > * {min-width:0}
 .row label {display:flex;flex-direction:column;justify-content:flex-end}
@@ -285,9 +284,12 @@ select {text-overflow:ellipsis}
 }
 @media(max-width:760px) {
   html:lang(zh) .hero h1 {font-size:min(17vw,92px)}
-  html:lang(ja) .hero h1 {font-size:min(11.65vw,72px)}
-  html:lang(ko) .hero h1 {font-size:min(14vw,83px)}
-  html:lang(de) .hero h1,html:lang(es) .hero h1,html:lang(pt-BR) .hero h1 {font-size:min(14vw,81px)}
+  html:lang(ja) .hero h1 {font-size:min(13.6vw,80px)}
+  html:lang(ko) .hero h1 {font-size:min(13.3vw,83px)}
+  html:lang(ru) .hero h1 {font-size:min(11.1vw,76px)}
+  html:lang(de) .hero h1 {font-size:min(11.45vw,78px)}
+  html:lang(pt-BR) .hero h1 {font-size:min(11.8vw,80px)}
+  html:lang(fr) .hero h1 {font-size:min(13vw,84px)}
   .shortcut a {overflow-wrap:anywhere;hyphens:auto}
   .cookie div {flex-wrap:wrap}
 }

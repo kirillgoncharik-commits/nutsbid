@@ -4,7 +4,7 @@ const esc = (s = "") => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&l
 const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const site = "https://nuts.bid";
 const social = "https://www.linkedin.com/in/kirill-goncharik/";
-const assetVersion = "dec22e";
+const assetVersion = "dec22f";
 const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const brand = '<img src="/brand/acorn.svg" alt="" width="34" height="34"><span>NUTS<span class="dot">.</span>BID</span>';
 const index = i => String(i + 1).padStart(2,"0");
@@ -128,13 +128,15 @@ const squirrel = `<div class="squirrel" data-squirrel-stage hidden aria-hidden="
 <path d="M22 6h2v2h-2z" fill="white"/></svg></div>`;
 
 export function renderPage(c,gaId="") {
+  const compact = c.code === "zh" || c.code === "ja";
+  const headline = c.headline.map(esc).join(compact ? "<br>" : " <br>");
   return `${head(c,gaId,false)}
 <body>${header(c)}
 <main id="main">
   <section class="wrap hero">
     <div class="pitch">
       <p class="micro flag">${esc(c.category)}</p>
-      <h1>${c.headline.map(esc).join("<br>")}<span class="dot">.</span></h1>
+      <h1>${headline}<span class="dot">${compact ? "。" : "."}</span></h1>
       <p class="intro">${esc(c.intro)}</p>
       <div class="actions"><a class="btn hot" href="#contact">${esc(c.contact)} ${arrow}</a><a class="example-link" href="#work">${esc(c.explore)} <span aria-hidden="true">↓</span></a></div>
     </div>
@@ -158,7 +160,7 @@ export function renderPage(c,gaId="") {
     </div>
   </section>
   <section class="wrap section" id="process">
-    <p class="micro flag">${esc(c.process)}</p><h2>${esc(c.promise)}</h2>
+    <p class="micro flag">${esc(c.process)}</p><h2>${esc(c.processTitle)}</h2>
     <ol class="steps">${c.steps.map(([title,body],i)=>`<li><span class="num">${index(i)}</span><h3>${esc(title)}</h3><p>${esc(body)}</p></li>`).join("")}</ol>
   </section>
   <section class="wrap split about" id="experience">
