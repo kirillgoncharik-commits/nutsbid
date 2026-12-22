@@ -60,7 +60,7 @@ const en = {
     consent: "Nuts.bid may use these details to respond to my inquiry.", submit: "Send brief", sending: "Sending…", success: "Brief received. We’ll reply by email.", error: "Your brief could not be sent. Please email hello@nuts.bid."
   },
   cookie: {text: "Allow Google Analytics?", accept: "Allow", decline: "Decline", settings: "Analytics settings"},
-  privacyLink: "Privacy", replay: "Replay squirrel", games: "Game lab", back: "Back to Nuts.bid",
+  privacyLink: "Privacy", replay: "Replay squirrel", back: "Back to Nuts.bid",
   privacy: {
     title: "Privacy policy", updated: "22 December 2026",
     intro: "This page explains how Nuts.bid handles information. Contact hello@nuts.bid with questions about your data.",
@@ -131,7 +131,7 @@ const ru = {
     consent: "Разрешаю Nuts.bid использовать эти данные для ответа на запрос.", submit: "Отправить запрос", sending: "Отправляем…", success: "Запрос получен. Ответим по почте.", error: "Не удалось отправить запрос. Напишите на hello@nuts.bid."
   },
   cookie: {text: "Разрешить Google Analytics?", accept: "Разрешить", decline: "Отклонить", settings: "Настройки аналитики"},
-  privacyLink: "Конфиденциальность", replay: "Повторить забег белки", games: "Игровая лаборатория", back: "Назад на Nuts.bid",
+  privacyLink: "Конфиденциальность", replay: "Повторить забег белки", back: "Назад на Nuts.bid",
   privacy: {
     title: "Политика конфиденциальности", updated: "22 декабря 2026 года",
     intro: "Здесь описано, как сайт Nuts.bid работает с информацией. По вопросам о данных пишите на hello@nuts.bid.",
@@ -202,7 +202,7 @@ const sq = {
     consent: "Pranoj që Nuts.bid të përdorë këto të dhëna për t’iu përgjigjur kërkesës sime.", submit: "Dërgo kërkesën", sending: "Po dërgohet…", success: "Kërkesa u mor. Do t’ju përgjigjemi me email.", error: "Dërgimi dështoi. Na shkruani te hello@nuts.bid."
   },
   cookie: {text: "Lejoni Google Analytics?", accept: "Lejo", decline: "Refuzo", settings: "Cilësimet e statistikave"},
-  privacyLink: "Privatësia", replay: "Riluaj ketrin", games: "Laboratori i lojërave", back: "Kthehu te Nuts.bid",
+  privacyLink: "Privatësia", replay: "Riluaj ketrin", back: "Kthehu te Nuts.bid",
   privacy: {
     title: "Politika e privatësisë", updated: "22 dhjetor 2026",
     intro: "Këtu shpjegohet si i trajton Nuts.bid të dhënat tuaja. Për pyetje shkruani te hello@nuts.bid.",

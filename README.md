@@ -19,7 +19,7 @@ The local site is served at `http://localhost:4173`.
 - `src/content.mjs` — English, Russian, Albanian and four creative editions with a plain-language commercial example, process and privacy notice.
 - `src/template.mjs` — semantic page and privacy templates.
 - `src/build.mjs` — produces `dist/`, routes, sitemap, robots and security headers.
-- `public/` — agency cartridge and acorn, retained Nuts Games artwork, CSS and client-side behaviour. The game catalogue and independent game builds remain under `public/games/`.
+- `public/` — agency cartridge and acorn, archived legacy artwork, CSS and client-side behaviour. The catalogue stays available directly at `/games/` and uses the agency identity. It is not linked from the agency footer. Game builds remain under `public/games/`.
 - `functions/api/contact.js` — validated, honeypot-protected inquiry delivery.
 - `workers/mailer.js` — private Cloudflare Worker used through a service binding to send inquiries to the verified mailbox.
 - `docs/source-of-truth.md` — publication-safe facts and approval gaps.

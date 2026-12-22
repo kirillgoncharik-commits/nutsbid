@@ -29,8 +29,9 @@ for (const code of localeOrder) {
     assert(!/undefined|Get a Bid|Spine animation|Game Art &amp; Animation|Under €5k/i.test(html),route+" stale copy");
     assert.equal(html.includes('content="noindex,follow"'),!c.indexable);
     JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1]);
+    assert(!/nuts-games-logo|Nuts Games|href="\/games\/"/i.test(html),route+" legacy agency footer");
     if(!suffix) {
-      for(const marker of ["data-contact-form","data-squirrel-stage","/games/","cartridge-v1.webp",'name="consent"']) assert(html.includes(marker),route+" missing "+marker);
+      for(const marker of ["data-contact-form","data-squirrel-stage","cartridge-v1.webp",'name="consent"']) assert(html.includes(marker),route+" missing "+marker);
       for (const key of projects) {
         assert(html.includes(`data-project="${key}"`) && html.includes(`<option value="${key}"`),route+" missing route "+key);
       }
@@ -38,10 +39,14 @@ for (const code of localeOrder) {
     }
   }
 }
-for (const asset of ["brand/nuts-games-logo.webp","brand/cartridge-v1.webp","brand/acorn.svg","styles.css","app.js","sitemap.xml","robots.txt","_headers"]) await access(join(dist,asset));
+for (const asset of ["brand/cartridge-v1.webp","brand/acorn.svg","styles.css","app.js","sitemap.xml","robots.txt","_headers"]) await access(join(dist,asset));
 for (const path of ["/games/","/games/cinder-shift/"]) assert(sitemap.includes("https://nuts.bid"+path+"</loc>"));
 
-// Exercise the unchanged Pages Function with an in-memory mailer. No message leaves this process.
+const catalog=await readFile(join(dist,"games/index.html"),"utf8");
+assert(catalog.includes('href="./cinder-shift/"') && catalog.includes('/brand/acorn.svg'));
+assert(!/nuts-games-logo|Nuts Games/i.test(catalog));
+await access(join(dist,"games/cinder-shift/assets/arrival/disembark.png"));
+// Exercise the Pages Function with an in-memory mailer. No message leaves this process.
 const accepted=[];
 const submit = fields => onRequestPost({
   request:new Request("https://nuts.bid/api/contact", {method:"POST",headers:{origin:"https://nuts.bid","content-type":"application/json"},

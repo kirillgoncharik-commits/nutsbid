@@ -4,8 +4,8 @@ Updated 22 December 2026. This document separates public-ready facts from claims
 
 ## Verified and usable
 
-- Nuts.bid is the commercial agency led by Kirill Goncharik. Nuts Games is the label for the game lab and the games catalogue.
-- The approved Nuts Games logo is `public/brand/nuts-games-logo.png`, supplied by Kirill on 21 October 2026. Do not redraw or silently replace it.
+- Nuts.bid is the commercial agency led by Kirill Goncharik. The archive at /games/ uses the Nuts.bid identity. The packaged game is maintained separately.
+- The former Nuts Games logo is archived at `public/brand/nuts-games-logo.png`, supplied by Kirill on 21 October 2026. Keep the source on file. Do not use it on the agency site or in the catalogue.
 - Kirill has worked in the game industry since 2008. His operating CV supports roles at Nival, Arkadium, Black Wing Foundation, True Lab, Nord Beaver and Jam Style.
 - Kirill’s prior roles support these carefully attributed statements: leadership of a 60+ person product organisation at Nival; a game-team transition from Flash to HTML5 at Arkadium; a successful MGA audit process at True Lab; and co-founding/scaling Nord Beaver to teams of up to 80 and approximately $1.6M annual revenue.
 - Public Clutch material supports Nord Beaver’s 2020 founding, HTML5 positioning and full-cycle game development claim. These are historical Nord Beaver facts, not Nuts Games results.

@@ -4,7 +4,7 @@ const esc = (s = "") => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&l
 const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const site = "https://nuts.bid";
 const social = "https://www.linkedin.com/in/kirill-goncharik/";
-const assetVersion = "dec22b";
+const assetVersion = "dec22c";
 const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const brand = '<img src="/brand/acorn.svg" alt="" width="34" height="34"><span>NUTS<span class="dot">.</span>BID</span>';
 const index = i => String(i + 1).padStart(2,"0");
@@ -67,7 +67,6 @@ function end(c, policy = false) {
   return `<footer>
   <div class="wrap foot">
     <a class="brand" href="${c.route}" aria-label="Nuts.bid">${brand}</a>
-    <a class="lab" href="/games/"><img alt="Nuts Games" src="/brand/nuts-games-logo.webp" width="40" height="40" loading="lazy">${esc(c.games)} ${arrow}</a>
     <a href="${c.route}privacy/">${esc(c.privacyLink)}</a>
     <button type="button" data-settings>${esc(c.cookie.settings)}</button>
     ${policy ? "" : `<button type="button" data-squirrel-replay>${esc(c.replay)}</button>`}

@@ -28,7 +28,7 @@ h3 {font-size:clamp(26px,2.34vw,40px);letter-spacing:-.045em;line-height:1.09}
 .wrap {width:min(89.5%,1440px);margin-inline:auto}
 .skip {position:fixed;z-index:20;top:8px;left:8px;padding:12px;transform:translateY(-160%);background:white}
 .skip:focus {transform:none}
-.bar,.controls,.brand,.btn,nav,.actions,.languages summary,.example-link,.link,.foot,.lab,.email {display:flex;align-items:center}
+.bar,.controls,.brand,.btn,nav,.actions,.languages summary,.example-link,.link,.foot,.email {display:flex;align-items:center}
 .bar {position:relative;justify-content:space-between;min-height:88px;border-bottom:1px solid var(--rule);z-index:5}
 .brand {gap:8px;font-size:32px;letter-spacing:-.063em;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;white-space:nowrap}
 .dot {color:var(--hot)}
@@ -127,8 +127,6 @@ form .btn {align-self:flex-start}
 .status:empty {display:none}
 .foot {padding-block:32px;gap:clamp(18px,2.15vw,38px);font-size:14px;flex-wrap:wrap}
 .foot .brand {font-size:26px;margin-right:auto}
-.lab {gap:7px}
-.lab img {mix-blend-mode:multiply}
 .foot small {font:12px var(--mono)}
 .cookie {position:fixed;z-index:9;bottom:18px;right:18px;background:#fff;max-width:min(560px,calc(100% - 36px));border:1px solid #d7d6ce;border-radius:7px;box-shadow:0 6px 30px #29200c18;padding:11px 14px;display:flex;align-items:center;gap:16px}
 .cookie p,.cookie button {font-size:13px;line-height:1.35;color:var(--ink)}
