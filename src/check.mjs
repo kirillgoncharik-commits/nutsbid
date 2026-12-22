@@ -37,6 +37,12 @@ for (const code of localeOrder) {
     JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1]);
     assert(!/nuts-games-logo|Nuts Games|href="\/games\/"/i.test(html),route+" legacy agency footer");
     if(!suffix) {
+      assert.equal(c.form.hints.length,projects.length,route+" missing project examples");
+      assert.equal(new Set(c.form.hints).size,projects.length,route+" repeated example");
+      assert.equal(html.match(/data-hint="[^"]+"/g)?.length,projects.length);
+      assert(!html.includes("data-hint=\"\""));
+      assert.equal(c.paths.length,3);
+      assert.equal(c.steps.length,3);
       for(const marker of ["data-contact-form","data-squirrel-stage","cartridge-v1.webp",'name="consent"']) assert(html.includes(marker),route+" missing "+marker);
       for (const key of projects) {
         assert(html.includes(`data-project="${key}"`) && html.includes(`<option value="${key}"`),route+" missing route "+key);

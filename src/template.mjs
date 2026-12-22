@@ -4,7 +4,7 @@ const esc = (s = "") => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&l
 const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const site = "https://nuts.bid";
 const social = "https://www.linkedin.com/in/kirill-goncharik/";
-const assetVersion = "dec22d";
+const assetVersion = "dec22e";
 const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const brand = '<img src="/brand/acorn.svg" alt="" width="34" height="34"><span>NUTS<span class="dot">.</span>BID</span>';
 const index = i => String(i + 1).padStart(2,"0");
@@ -106,11 +106,11 @@ function contact(c) {
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
         <input type="hidden" name="locale" value="${c.code}"><input type="hidden" name="loadedAt" value="">
         <label><span>${esc(f.project)}</span><select name="project" required>
-          <option value="">${esc(f.select)}</option>${f.projects.map((label,i) => `<option value="${projects[i]}">${esc(label)}</option>`).join("")}
+          <option value="">${esc(f.select)}</option>${f.projects.map((label,i) => `<option value="${projects[i]}" data-hint="${esc(f.hints[i])}">${esc(label)}</option>`).join("")}
         </select></label>
         <div class="row">${field("name",'autocomplete="name" minlength="2" maxlength="100"')}${field("email",'type="email" autocomplete="email" maxlength="160"')}</div>
         ${field("company",'autocomplete="organization" maxlength="160"',true)}
-        <label><span>${esc(f.details)}</span><textarea name="details" rows="4" required minlength="20" maxlength="3000" placeholder="${esc(f.min)}" aria-describedby="notice"></textarea></label>
+        <label><span>${esc(f.details)} <small>(${esc(f.min)})</small></span><textarea name="details" rows="4" required minlength="20" maxlength="3000" data-min-message="${esc(f.min)}" aria-describedby="notice"></textarea></label>
         <p id="notice">${esc(c.warning)}</p>
         <div class="row">${field("budget",'maxlength="100"',true)}${field("timeline",'maxlength="120"',true)}</div>
         <label class="consent"><input type="checkbox" name="consent" required><span>${esc(f.consent)} <a href="${c.route}privacy/">${esc(c.privacyLink)}</a></span></label>
@@ -152,7 +152,9 @@ export function renderPage(c,gaId="") {
       <div><p class="micro flag">${esc(c.example)}</p>
         <h2>${esc(c.question[0])} <em>${esc(c.question[1])}</em></h2><p>${esc(c.story)}</p>
       </div>
-      <div class="paths">${c.paths.map(([title,body,key],i)=>`<article><span class="num">${index(i)}</span><div><h3>${esc(title)}</h3><p>${esc(body)}</p>${action(key,c.pathLink)}</div></article>`).join("")}</div>
+      <div class="paths">${c.paths.map(([title,body],i)=>`<article><span class="num">${index(i)}</span><div><h3>${esc(title)}</h3><p>${esc(body)}</p></div></article>`).join("")}
+        <div class="actions">${c.topics.find(t=>t.id==="code").actions.map(([key,label])=>action(key,label)).join("")}</div>
+      </div>
     </div>
   </section>
   <section class="wrap section" id="process">

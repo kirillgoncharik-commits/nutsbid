@@ -93,7 +93,8 @@ nav {gap:clamp(26px,3vw,54px);font-size:15px;font-weight:500;letter-spacing:-.01
 .case em {font-style:normal;display:block;color:var(--orange)}
 .paths article {display:grid;grid-template-columns:10% 1fr;padding-bottom:34px}
 .paths article+article {border-top:1px solid #50504b;padding-top:34px}
-.paths article:last-child {padding-bottom:0}
+.paths article:last-of-type {padding-bottom:0}
+.paths .actions {padding-left:10%;column-gap:28px;row-gap:0}
 .paths p,.steps p,.about h3+p {margin-top:14px}
 .paths .link,.about .link {margin-top:20px}
 .paths .num {color:#ff8059;padding-top:6px}
@@ -211,6 +212,7 @@ form .btn {align-self:flex-start}
   .answer {gap:22px}
   .split {row-gap:40px}
   .paths article {grid-template-columns:11% 1fr}
+  .paths .actions {padding-left:11%}
   .paths p,.steps p {margin-top:10px}
   .steps {gap:26px;margin-top:32px}
   .steps li {display:grid;grid-template-columns:10% 1fr}

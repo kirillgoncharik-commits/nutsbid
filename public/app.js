@@ -144,16 +144,23 @@
     if (loadedAt) loadedAt.value = String(Date.now());
     const details = form.elements.namedItem("details");
     details.addEventListener("input", () => {
-      details.setCustomValidity(details.value.trim().length < 20 ? details.placeholder : "");
+      details.setCustomValidity(details.value.trim().length < details.minLength ? details.dataset.minMessage : "");
     });
     let started = false;
     let submitting = false;
     form.addEventListener("input", () => { if (!started) { started = true; track("contact_start"); } }, { once: true });
     const project = form.elements.namedItem("project");
+    const showExample = () => {
+      details.placeholder = project.selectedOptions[0]?.dataset.hint || "";
+    };
+    project.addEventListener("change", showExample);
+    window.addEventListener("pageshow", showExample);
+    showExample();
     const supported = new Set([...project.options].map(option=>option.value).filter(Boolean));
     document.querySelectorAll("[data-project]").forEach(link => link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       project.value = link.dataset.project;
+      showExample();
       track("brief_select", {project_type:project.value});
     }));
     form.addEventListener("submit", async (event) => {
@@ -172,6 +179,7 @@
         const result = await response.json().catch(() => null);
         if (!response.ok || result?.ok !== true) throw new Error(`HTTP ${response.status}`);
         status.textContent = config.form.success; form.reset();
+        showExample();
         loadedAt.value = String(Date.now());
         if (!payload.website) track("generate_lead", { project_type: supported.has(payload.project) ? payload.project : "unknown" });
       } catch {
