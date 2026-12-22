@@ -25,6 +25,12 @@ for (const code of localeOrder) {
     for(const marker of [`lang="${c.htmlLang}"`,`rel="canonical" href="https://nuts.bid${route}"`, "hreflang=", "data-cookie","hello@nuts.bid","data-settings", "og:image"]) {
       assert(html.includes(marker),route+" missing "+marker);
     }
+    assert.equal(html.match(/data-locale-link/g)?.length,localeOrder.length);
+    for (const l of Object.values(locales)) {
+      assert(html.includes(`hreflang="${l.htmlLang}" href="https://nuts.bid${l.route}${suffix}"`),route+" missing alternate "+l.code);
+      assert(html.includes(`href="${l.route}${suffix}" data-locale-link`) && html.includes(l.name),route+" switch missing "+l.code);
+    }
+    assert(!/href="\/(cu|la|nut|elf|sq)\//.test(html),route+" legacy language link");
     assert.equal(html.match(/<h1[ >]/g)?.length,1);
     assert(!/undefined|Get a Bid|Spine animation|Game Art &amp; Animation|Under €5k/i.test(html),route+" stale copy");
     assert.equal(html.includes('content="noindex,follow"'),!c.indexable);
@@ -39,7 +45,7 @@ for (const code of localeOrder) {
     }
   }
 }
-for (const asset of ["brand/cartridge-v1.webp","brand/acorn.svg","styles.css","app.js","sitemap.xml","robots.txt","_headers"]) await access(join(dist,asset));
+for (const asset of ["brand/cartridge-v1.webp","brand/acorn.svg","styles.css","app.js","sitemap.xml","robots.txt","_headers","_redirects"]) await access(join(dist,asset));
 for (const path of ["/games/","/games/cinder-shift/"]) assert(sitemap.includes("https://nuts.bid"+path+"</loc>"));
 
 const catalog=await readFile(join(dist,"games/index.html"),"utf8");
@@ -61,4 +67,4 @@ assert.equal((await submit({project:"studio",consent:false})).status,400);
 assert.equal((await submit({project:"source",details:"short"})).status,422);
 await submit({project:"source",website:"spam"});
 assert.equal(accepted.length,projects.length);
-console.log("Checked 14 pages, 5 project routes, delivery to a test double, consent and spam handling.");
+console.log(`Checked ${localeOrder.length*2} pages, all language pairs, 5 project routes, delivery to a test double, consent and spam handling.`);

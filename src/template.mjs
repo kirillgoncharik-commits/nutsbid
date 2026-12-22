@@ -4,7 +4,7 @@ const esc = (s = "") => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&l
 const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const site = "https://nuts.bid";
 const social = "https://www.linkedin.com/in/kirill-goncharik/";
-const assetVersion = "dec22c";
+const assetVersion = "dec22d";
 const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const brand = '<img src="/brand/acorn.svg" alt="" width="34" height="34"><span>NUTS<span class="dot">.</span>BID</span>';
 const index = i => String(i + 1).padStart(2,"0");
@@ -14,7 +14,7 @@ function head(c, gaId, policy) {
   const canonical = site + c.route + suffix;
   const title = esc(policy ? c.privacy.title + " — Nuts.bid" : c.title);
   const description = esc(policy ? c.privacy.intro : c.description);
-  const alternates = ["en","ru","sq","x-default"].map(k => `<link rel="alternate" hreflang="${k}" href="${site}${(locales[k] || locales.en).route}${suffix}">`).join("\n");
+  const alternates = [...localeOrder,"x-default"].map(k => `<link rel="alternate" hreflang="${locales[k]?.htmlLang || k}" href="${site}${(locales[k] || locales.en).route}${suffix}">`).join("\n");
   const schema = { "@context":"https://schema.org", "@type":"Organization", name:"Nuts.bid", url:site,
     logo:site+"/brand/acorn.svg", email:"hello@nuts.bid", description:locales.en.description,
     founder:{"@type":"Person",name:"Kirill Goncharik",sameAs:social} };
@@ -47,7 +47,7 @@ ${alternates}
 function header(c, policy = false) {
   const links = localeOrder.map(code => {
     const l = locales[code];
-    return `<a href="${l.route}${policy ? "privacy/" : ""}" data-locale-link hreflang="${l.htmlLang}"${code === c.code ? ' aria-current="page"' : ""}><span>${l.label}</span>${esc(l.name)}</a>`;
+    return `<a href="${l.route}${policy ? "privacy/" : ""}" data-locale-link lang="${l.htmlLang}" hreflang="${l.htmlLang}"${code === c.code ? ' aria-current="page"' : ""}>${esc(l.name)}</a>`;
   }).join("");
   const nav = ["services","work","experience"].map((hash,i) => `<a href="#${hash}">${esc(c.nav[i])}</a>`).join("");
   return `<a class="skip" href="#main">${esc(c.skip)}</a>
@@ -55,7 +55,7 @@ function header(c, policy = false) {
   <a class="brand" href="${c.route}" aria-label="Nuts.bid">${brand}</a>
   ${policy ? "" : `<nav id="nav">${nav}</nav>`}
   <div class="controls">
-    <details class="languages"><summary>${c.label}<span aria-hidden="true"></span></summary><div>${links}</div></details>
+    <details class="languages"><summary aria-label="${esc(c.languages)} · ${esc(c.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>${c.label}<span aria-hidden="true"></span></summary><div>${links}</div></details>
     <a class="btn dark" href="${policy ? c.route : "#contact"}">${esc(policy ? c.back : c.contact)} ${arrow}</a>
     ${policy ? "" : `<button class="hamburger" type="button" aria-label="${esc(c.menu)}" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>`}
   </div>
@@ -137,7 +137,6 @@ export function renderPage(c,gaId="") {
       <h1>${c.headline.map(esc).join("<br>")}<span class="dot">.</span></h1>
       <p class="intro">${esc(c.intro)}</p>
       <div class="actions"><a class="btn hot" href="#contact">${esc(c.contact)} ${arrow}</a><a class="example-link" href="#work">${esc(c.explore)} <span aria-hidden="true">↓</span></a></div>
-      ${c.note ? `<small class="note">${esc(c.note)}</small>`:""}
     </div>
     <div class="product">
       <img src="/brand/cartridge-v1.webp" alt="Nuts.bid" width="1060" height="1060" fetchpriority="high">

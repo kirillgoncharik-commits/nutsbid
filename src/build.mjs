@@ -20,12 +20,19 @@ for (const code of localeOrder) {
   await writeFile(join(localeDir, "privacy", "index.html"), renderPrivacy(copy, gaId));
 }
 
-const indexable = ["en", "ru", "sq"].map((code) => {
+const indexable = localeOrder.filter(code => locales[code].indexable).map((code) => {
   const route = locales[code].route;
   return `<url><loc>https://nuts.bid${route}</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>${code === "en" ? "1.0" : "0.8"}</priority></url>`;
 }).join("") + ["/games/", "/games/cinder-shift/"].map(route => `<url><loc>https://nuts.bid${route}</loc><lastmod>${route === "/games/" ? "2026-12-22" : "2026-11-07"}</lastmod></url>`).join("");
 await writeFile(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexable}</urlset>`);
-await writeFile(join(dist, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /cu/\nDisallow: /la/\nDisallow: /elf/\nDisallow: /nut/\nSitemap: https://nuts.bid/sitemap.xml\n");
+await writeFile(join(dist, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://nuts.bid/sitemap.xml\n");
+// Keep direct visits to retired editions and their policy pages working.
+const retired = {cu:"/ru/",sq:"/",la:"/",elf:"/",nut:"/"};
+const redirects = Object.entries(retired).flatMap(([code,target]) => [
+  `/${code} ${target} 301`, `/${code}/ ${target} 301`,
+  `/${code}/privacy ${target}privacy/ 301`,`/${code}/privacy/ ${target}privacy/ 301`
+]);
+await writeFile(join(dist,"_redirects"),redirects.join("\n")+"\n");
 await writeFile(join(dist, "_headers"), "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/brand/*\n  Cache-Control: public, max-age=31536000, immutable\n/art/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'\n");
 
 console.log(`Built ${localeOrder.length} locales in ${dist}`);

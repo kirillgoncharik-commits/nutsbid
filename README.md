@@ -16,14 +16,14 @@ The local site is served at `http://localhost:4173`.
 
 ## Architecture
 
-- `src/content.mjs` — English, Russian, Albanian and four creative editions with a plain-language commercial example, process and privacy notice.
+- `src/content.mjs` — English, German, Spanish, French, Brazilian Portuguese, Russian, Simplified Chinese, Japanese and Korean. Each includes project examples, form, consent and privacy.
 - `src/template.mjs` — semantic page and privacy templates.
 - `src/build.mjs` — produces `dist/`, routes, sitemap, robots and security headers.
 - `public/` — agency cartridge and acorn, archived legacy artwork, CSS and client-side behaviour. The catalogue stays available directly at `/games/` and uses the agency identity. It is not linked from the agency footer. Game builds remain under `public/games/`.
 - `functions/api/contact.js` — validated, honeypot-protected inquiry delivery.
 - `workers/mailer.js` — private Cloudflare Worker used through a service binding to send inquiries to the verified mailbox.
 - `docs/source-of-truth.md` — publication-safe facts and approval gaps.
-- `docs/nuttish-bible.md` — vocabulary and grammar for the invented language.
+- `docs/nuttish-bible.md` — historical notes on an archived edition.
 
 ## Cloudflare Pages
 
@@ -66,7 +66,7 @@ Do not include names, emails, company names or brief text in analytics parameter
 
 ## Search Console
 
-After the domain is active, create or reuse the `nuts.bid` Domain property, add Google’s exact DNS TXT verification record without changing unrelated records, then submit `https://nuts.bid/sitemap.xml`. Only English, Russian and Albanian are included in the sitemap. Creative locales are `noindex`.
+After the domain is active, create or reuse the `nuts.bid` Domain property, add Google’s exact DNS TXT verification record without changing unrelated records, then submit `https://nuts.bid/sitemap.xml`. All nine agency locales are in the sitemap. Retired locale and privacy URLs redirect to the English or Russian equivalents.
 
 ## Updating the site
 

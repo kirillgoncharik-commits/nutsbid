@@ -39,10 +39,11 @@ nav {gap:clamp(26px,3vw,54px);font-size:15px;font-weight:500;letter-spacing:-.01
 .languages summary {list-style:none;font:600 14px/1.2 var(--mono);gap:10px;min-height:44px}
 .languages summary span {width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
 .languages[open] summary span {transform:translateY(1px) rotate(-135deg)}
-.languages div {position:absolute;top:calc(100% + 6px);right:-12px;width:204px;background:var(--paper);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:7px;z-index:8}
-.languages a {display:flex;align-items:center;gap:10px;font-size:15px;padding:10px 8px}
-.languages a:hover,.languages [aria-current] {background:#e8e6df}
-.languages a span {font:13px var(--mono);width:32px;color:var(--rust)}
+.languages div {position:absolute;top:calc(100% + 5px);right:-12px;width:220px;max-height:calc(100dvh - 98px);overflow:auto;overscroll-behavior:contain;background:#fffefa;border:1px solid var(--rule);border-radius:9px;box-shadow:0 10px 32px #29200c16;padding:6px;z-index:8}
+.languages a {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;padding:0 13px;min-height:42px;border-radius:5px;line-height:1.25}
+.languages a:hover,.languages a:focus-visible {background:#eeede7;outline-offset:-2px}
+.languages [aria-current] {font-weight:600}
+.languages [aria-current]::after {content:"";height:11px;width:6px;transform:translateY(-2px) rotate(45deg);border:solid var(--hot);border-width:0 2px 2px 0}
 .btn {justify-content:center;gap:25px;padding:0 24px;min-height:56px;font-weight:600;font-size:16px;letter-spacing:-.02em;border-radius:6px;transition:background .2s,color .2s}
 .dark {background:var(--ink);color:var(--paper);min-height:44px;padding:0 18px;gap:20px;font-size:15px}
 .hot {background:var(--orange);color:#140f0c}
@@ -54,15 +55,14 @@ nav {gap:clamp(26px,3vw,54px);font-size:15px;font-weight:500;letter-spacing:-.01
 .flag::before {content:"";width:10px;height:10px;background:var(--hot);flex-shrink:0}
 .hero {display:grid;grid-template-columns:54% 46%;align-items:center;padding-block:clamp(56px,5.15vw,92px) clamp(60px,5.45vw,98px)}
 .hero h1 {font-size:clamp(62px,7.72vw,124px);line-height:.925;letter-spacing:-.066em;margin:clamp(24px,2.24vw,38px) 0 .27em -.052em}
-:is([data-locale="ru"],[data-locale="sq"]) .hero h1 {font-size:clamp(56px,7.14vw,114px);line-height:.96;letter-spacing:-.055em}
-[data-locale="cu"] .hero h1 {font-size:clamp(40px,6vw,96px)}
+:is([data-locale="ru"],[data-locale="fr"]) .hero h1 {font-size:clamp(56px,7.14vw,114px);line-height:.96;letter-spacing:-.055em}
+[data-locale="de"] .hero h1 {font-size:clamp(40px,6vw,96px)}
 .hero h1 .dot {margin-left:.012em}
 .intro {font-size:clamp(18px,1.45vw,23px);width:min(90%,26em);line-height:1.43;letter-spacing:-.025em}
 .actions {gap:clamp(20px,2.5vw,46px);flex-wrap:wrap}
 .pitch .actions {margin-top:clamp(28px,2.55vw,42px)}
 .example-link,.link {font-weight:550;font-size:16px;gap:11px;letter-spacing:-.022em;width:fit-content}
 .example-link span {font-size:21px}
-.note {display:block;margin-top:18px;font:12px/1.5 var(--mono);color:#67645b}
 .product {mix-blend-mode:multiply;display:grid;place-items:center;position:relative}
 .product img {display:block;width:95%;height:auto;transform:rotate(-3deg)}
 .shortcut {display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink)}
@@ -195,9 +195,9 @@ form .btn {align-self:flex-start}
   .wrap {width:89%}
   .hero {grid-template-columns:1fr;gap:20px;padding:40px 0 30px}
   .product img {width:min(78%,370px)}
-  .hero h1, :is([data-locale="ru"],[data-locale="sq"]) .hero h1 {font-size:min(16.25vw,94px);margin:21px 0 20px -.045em}
-  :is([data-locale="ru"],[data-locale="sq"]) .hero h1 {font-size:min(14.8vw,88px)}
-  [data-locale="cu"] .hero h1 {font-size:min(12vw,72px)}
+  .hero h1, :is([data-locale="ru"],[data-locale="fr"]) .hero h1 {font-size:min(16.25vw,94px);margin:21px 0 20px -.045em}
+  :is([data-locale="ru"],[data-locale="fr"]) .hero h1 {font-size:min(14.8vw,88px)}
+  [data-locale="de"] .hero h1 {font-size:min(12vw,72px)}
   .intro {font-size:18px;max-width:30em}
   .pitch .actions {margin-top:24px}
   .btn {min-height:50px}
@@ -261,4 +261,38 @@ form .btn {align-self:flex-start}
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   *,*::after,*::before {transition:none!important;animation:none!important}
+}
+
+/* Give CJK type, long compounds and multiword labels room to breathe. */
+:is(:lang(zh),:lang(ko),:lang(ja)) :is(h1,h2,h3) {letter-spacing:-.035em;line-height:1.16}
+html:lang(ko) :is(p,h1,h2,h3,a) {word-break:keep-all;overflow-wrap:anywhere}
+:is(html:lang(zh),html:lang(ja),html:lang(ko)) :is(.intro,.answer p,.paths p,.steps p,.about p,.contact p,.policy p) {line-height:1.7;letter-spacing:0}
+html:lang(zh) .hero h1 {font-size:min(8.4vw,134px);line-height:1.1}
+html:lang(ja) .hero h1 {font-size:min(6.05vw,96px);line-height:1.18}
+html:lang(ko) .hero h1 {font-size:min(7.1vw,112px);line-height:1.12}
+html:lang(de) .hero h1,html:lang(es) .hero h1,html:lang(pt-BR) .hero h1 {font-size:min(6.75vw,108px);line-height:.97;letter-spacing:-.061em}
+html:lang(de) :is(h2,h3) {hyphens:auto;overflow-wrap:anywhere}
+:is(.paths article,.answer,.steps,.split,.shortcut,.row) > * {min-width:0}
+.row label {display:flex;flex-direction:column;justify-content:flex-end}
+select {text-overflow:ellipsis}
+.cookie button {white-space:nowrap}
+@media(min-width:931px) and (max-width:1120px) {
+  .bar .dark {font-size:14px;padding:0 12px;gap:12px}
+  .bar nav {font-size:14px;gap:18px}
+  .bar .brand {font-size:28px}
+}
+@media(max-width:760px) {
+  html:lang(zh) .hero h1 {font-size:min(17vw,92px)}
+  html:lang(ja) .hero h1 {font-size:min(11.65vw,72px)}
+  html:lang(ko) .hero h1 {font-size:min(14vw,83px)}
+  html:lang(de) .hero h1,html:lang(es) .hero h1,html:lang(pt-BR) .hero h1 {font-size:min(14vw,81px)}
+  .shortcut a {overflow-wrap:anywhere;hyphens:auto}
+  .cookie div {flex-wrap:wrap}
+}
+@media(max-width:480px) {
+  .languages summary {gap:6px}
+  .languages div {right:-48px}
+  .languages a {min-height:44px}
+  .brand {font-size:23px}
+  .controls {gap:14px}
 }
