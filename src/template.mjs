@@ -4,7 +4,7 @@ const esc = (s = "") => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&l
 const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const site = "https://nuts.bid";
 const social = "https://www.linkedin.com/in/kirill-goncharik/";
-const assetVersion = "dec22f";
+const assetVersion = "dec22g";
 const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const brand = '<img src="/brand/acorn.svg" alt="" width="34" height="34"><span>NUTS<span class="dot">.</span>BID</span>';
 const index = i => String(i + 1).padStart(2,"0");
