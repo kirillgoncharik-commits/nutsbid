@@ -4,7 +4,7 @@ const esc = (s = "") => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&l
 const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const site = "https://nuts.bid";
 const social = "https://www.linkedin.com/in/kirill-goncharik/";
-const assetVersion = "dec22a";
+const assetVersion = "dec22b";
 const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const brand = '<img src="/brand/acorn.svg" alt="" width="34" height="34"><span>NUTS<span class="dot">.</span>BID</span>';
 const index = i => String(i + 1).padStart(2,"0");
@@ -103,7 +103,7 @@ function contact(c) {
         <p>${esc(c.contactText)}</p>
         <a class="email" href="mailto:hello@nuts.bid" data-event="email_click">hello@nuts.bid ${arrow}</a>
       </div>
-      <form data-contact-form>
+      <form method="post" action="/api/contact" data-contact-form>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
         <input type="hidden" name="locale" value="${c.code}"><input type="hidden" name="loadedAt" value="">
         <label><span>${esc(f.project)}</span><select name="project" required>
@@ -140,8 +140,8 @@ export function renderPage(c,gaId="") {
       <div class="actions"><a class="btn hot" href="#contact">${esc(c.contact)} ${arrow}</a><a class="example-link" href="#work">${esc(c.explore)} <span aria-hidden="true">↓</span></a></div>
       ${c.note ? `<small class="note">${esc(c.note)}</small>`:""}
     </div>
-    <div class="product" aria-hidden="true">
-      <img src="/brand/cartridge-v1.webp" alt="" width="1060" height="1060" fetchpriority="high">
+    <div class="product">
+      <img src="/brand/cartridge-v1.webp" alt="Nuts.bid" width="1060" height="1060" fetchpriority="high">
     </div>
   </section>
   <div class="wrap shortcut">${c.topics.map((t,i)=>`<a href="#${t.id}" data-topic="${t.id}"><span class="num">${index(i)}</span>${esc(t.label)}<span aria-hidden="true">↘</span></a>`).join("")}</div>

@@ -150,6 +150,7 @@
     let submitting = false;
     form.addEventListener("input", () => { if (!started) { started = true; track("contact_start"); } }, { once: true });
     const project = form.elements.namedItem("project");
+    const supported = new Set([...project.options].map(option=>option.value).filter(Boolean));
     document.querySelectorAll("[data-project]").forEach(link => link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       project.value = link.dataset.project;
@@ -172,7 +173,7 @@
         if (!response.ok || result?.ok !== true) throw new Error(`HTTP ${response.status}`);
         status.textContent = config.form.success; form.reset();
         loadedAt.value = String(Date.now());
-        if (!payload.website) track("generate_lead", { project_type: payload.project || "unknown" });
+        if (!payload.website) track("generate_lead", { project_type: supported.has(payload.project) ? payload.project : "unknown" });
       } catch {
         status.textContent = config.form.error; status.classList.add("is-error");
       } finally {

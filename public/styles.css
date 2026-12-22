@@ -22,7 +22,7 @@ summary::-webkit-details-marker {display:none}
 [hidden] {display:none!important}
 :focus-visible {outline:3px solid #1486dc;outline-offset:5px}
 ::selection {color:var(--ink);background:#ffac83}
-h1,h2,h3,.brand {font-weight:700;line-height:1;letter-spacing:-.062em}
+h1,h2,h3,.brand {font-weight:700;line-height:1;letter-spacing:-.055em}
 h2 {font-size:clamp(48px,5.9vw,94px);max-width:17em;text-wrap:balance}
 h3 {font-size:clamp(26px,2.34vw,40px);letter-spacing:-.045em;line-height:1.09}
 .wrap {width:min(89.5%,1440px);margin-inline:auto}
@@ -30,7 +30,7 @@ h3 {font-size:clamp(26px,2.34vw,40px);letter-spacing:-.045em;line-height:1.09}
 .skip:focus {transform:none}
 .bar,.controls,.brand,.btn,nav,.actions,.languages summary,.example-link,.link,.foot,.lab,.email {display:flex;align-items:center}
 .bar {position:relative;justify-content:space-between;min-height:88px;border-bottom:1px solid var(--rule);z-index:5}
-.brand {gap:8px;font-size:32px;letter-spacing:-.073em;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;white-space:nowrap}
+.brand {gap:8px;font-size:32px;letter-spacing:-.063em;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;white-space:nowrap}
 .dot {color:var(--hot)}
 .brand img {width:1.08em;height:1.08em}
 nav {gap:clamp(26px,3vw,54px);font-size:15px;font-weight:500;letter-spacing:-.015em}
@@ -53,8 +53,8 @@ nav {gap:clamp(26px,3vw,54px);font-size:15px;font-weight:500;letter-spacing:-.01
 .flag {display:flex;align-items:center;gap:12px;color:inherit;font-weight:600}
 .flag::before {content:"";width:10px;height:10px;background:var(--hot);flex-shrink:0}
 .hero {display:grid;grid-template-columns:54% 46%;align-items:center;padding-block:clamp(56px,5.15vw,92px) clamp(60px,5.45vw,98px)}
-.hero h1 {font-size:clamp(62px,7.72vw,124px);line-height:.925;letter-spacing:-.078em;margin:clamp(24px,2.24vw,38px) 0 .27em -.052em}
-:is([data-locale="ru"],[data-locale="sq"]) .hero h1 {font-size:clamp(56px,7.14vw,114px);line-height:.96;letter-spacing:-.067em}
+.hero h1 {font-size:clamp(62px,7.72vw,124px);line-height:.925;letter-spacing:-.066em;margin:clamp(24px,2.24vw,38px) 0 .27em -.052em}
+:is([data-locale="ru"],[data-locale="sq"]) .hero h1 {font-size:clamp(56px,7.14vw,114px);line-height:.96;letter-spacing:-.055em}
 [data-locale="cu"] .hero h1 {font-size:clamp(40px,6vw,96px)}
 .hero h1 .dot {margin-left:.012em}
 .intro {font-size:clamp(18px,1.45vw,23px);width:min(90%,26em);line-height:1.43;letter-spacing:-.025em}
@@ -130,9 +130,9 @@ form .btn {align-self:flex-start}
 .lab {gap:7px}
 .lab img {mix-blend-mode:multiply}
 .foot small {font:12px var(--mono)}
-.cookie {position:fixed;z-index:9;bottom:18px;right:18px;background:#fff;max-width:min(380px,calc(100% - 36px));border:1px solid #d7d6ce;border-radius:7px;box-shadow:0 6px 30px #29200c18;padding:15px 18px;display:flex;flex-direction:column;gap:10px}
-.cookie p,.cookie button {font-size:14px;line-height:1.4;color:var(--ink)}
-.cookie div {display:flex;gap:10px}
+.cookie {position:fixed;z-index:9;bottom:18px;right:18px;background:#fff;max-width:min(560px,calc(100% - 36px));border:1px solid #d7d6ce;border-radius:7px;box-shadow:0 6px 30px #29200c18;padding:11px 14px;display:flex;align-items:center;gap:16px}
+.cookie p,.cookie button {font-size:13px;line-height:1.35;color:var(--ink)}
+.cookie div {display:flex;gap:8px}
 .cookie button {border-radius:4px;padding:7px 14px;border:1px solid #bcbab2;flex:1;font-weight:500}
 .policy main {max-width:780px}
 .policy h1 {font-size:clamp(46px,6vw,84px);overflow-wrap:anywhere;margin:24px 0}
@@ -226,7 +226,7 @@ form .btn {align-self:flex-start}
   .foot .brand {width:auto}
   .foot small {width:100%}
   .micro {font-size:12px}
-  .cookie {bottom:10px;right:10px;max-width:calc(100% - 20px);gap:8px;padding:12px 14px}
+  .cookie {bottom:10px;right:10px;max-width:calc(100% - 20px);gap:8px;padding:10px 12px;flex-wrap:wrap;justify-content:space-between}.cookie div {flex-grow:1}.cookie p {flex:1 0 150px}.cookie button {padding:7px 9px}
 }
 @media(max-width:560px) {
   .bar {min-height:65px}
@@ -258,7 +258,7 @@ form .btn {align-self:flex-start}
   .shortcut a {font-size:13px;gap:6px}
   .shortcut a span:last-child {display:none}
   .micro {font-size:11px}
-  .cookie p,.cookie button {font-size:13px}
+  .cookie p,.cookie button {font-size:12px}.cookie p {flex-basis:126px}
 }
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}

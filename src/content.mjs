@@ -13,8 +13,8 @@ const en = {
   topics: [
     {
       id: "code", label: "Code licensing", title: "License game code and data",
-      body: "An AI lab may need years of bug fixes tied to real commits. A studio may own that history in a dormant project. We check what exists, who controls it and what a buyer wants to do with it.",
-      result: "An inventory, a list of exclusions and a plan for the owner to approve a sample before either side negotiates a full licence.",
+      body: "An AI lab needs bug reports linked to the commits that fixed them. A studio has years of that history in a dormant game. We find the other party, check who controls the rights and define exactly what the licence would cover.",
+      result: "For a buyer, a shortlist of relevant projects. For an owner, a list of qualified buyers. Both start with an inventory and exclusions. You approve any sample of your work before it is shared.",
       actions: [["source", "I need game code"], ["license", "I own an archive"]]
     },
     {
@@ -52,14 +52,14 @@ const en = {
   about: "Who leads your deal", founder: "Kirill Goncharik",
   bio: "Kirill has worked in games since 2008. He led a product group of over 60 people at Nival, helped Arkadium move games from Flash to HTML5 and co-founded Nord Beaver, where the team grew to 80.",
   mission: "We help people who build games earn more from what they already own and find the partners to build what comes next.",
-  contactTitle: "What’s on the table?", contactText: "Tell us what you own or need, who can make the decision and the scale of the opportunity. We’ll reply with a proposed next step or tell you where we see a mismatch.",
+  contactTitle: "What’s on the table?", contactText: "We take on licensing deals, full-game projects and funded pilots. Tell us what you have, what you need and who decides. We’ll suggest a next step or explain why we’re not a fit.",
   warning: "Start with a short description. Please keep code, private links and confidential files out of the form.",
   form: {
     name: "Name", email: "Work email", company: "Company or studio", project: "I want to", details: "What would a good deal look like?", budget: "Deal size or budget", timeline: "Decision date", optional: "optional", select: "Choose a goal", min: "20 characters minimum",
     projects: ["Source game code or data", "License out a game archive", "Find a development studio", "Find a publisher or IP partner", "Build a venture"],
     consent: "Nuts.bid may use these details to respond to my inquiry.", submit: "Send brief", sending: "Sending…", success: "Brief received. We’ll reply by email.", error: "Your brief could not be sent. Please email hello@nuts.bid."
   },
-  cookie: {text: "Allow Google Analytics to measure site usage?", accept: "Allow", decline: "Decline", settings: "Analytics settings"},
+  cookie: {text: "Allow Google Analytics?", accept: "Allow", decline: "Decline", settings: "Analytics settings"},
   privacyLink: "Privacy", replay: "Replay squirrel", games: "Game lab", back: "Back to Nuts.bid",
   privacy: {
     title: "Privacy policy", updated: "22 December 2026",
@@ -79,13 +79,13 @@ const ru = {
   description: "Независимое игровое агентство. Помогаем лицензировать исходный код и архивы, подобрать студию разработки, найти издателя или запустить игровой бизнес.",
   nav: ["Направления", "Пример сделки", "Об агентстве"], menu: "Меню", skip: "К содержанию",
   category: "Независимое игровое агентство", headline: ["Собираем", "сделки", "в геймдеве"],
-  intro: "Помогаем ИИ-лабораториям получить лицензию на код игры, студиям найти покупателя на архив, издателям выбрать разработчика, а основателям запустить игровой бизнес.",
+  intro: "Подбираем ИИ-лабораториям исходники игр, студиям — покупателей лицензий, издателям — команды разработки. Вместе с основателями запускаем игровые компании.",
   contact: "Обсудить сделку", explore: "Посмотреть пример", services: "Какая у вас задача?",
   topics: [
     {
       id: "code", label: "Исходный код", title: "Получить или выдать лицензию на код",
       body: "Лаборатории нужны реальные ошибки и история их исправлений для обучения ИИ. У студии есть архив закрытой игры. Мы выясняем, что сохранилось, кто распоряжается правами и как покупатель планирует использовать материалы.",
-      result: "Опись архива, список исключений и план показа образца с разрешения владельца. По результатам стороны смогут обсуждать условия лицензии.",
+      result: "Покупателю подбираем проекты под его требования. Владельцу архива находим заинтересованных покупателей. Фиксируем, что входит в лицензию и что исключено. Образец показываем только с разрешения владельца.",
       actions: [["source", "Мне нужен код"], ["license", "У меня есть архив"]]
     },
     {
@@ -123,14 +123,14 @@ const ru = {
   about: "Кто ведёт сделку", founder: "Кирилл Гончарик",
   bio: "В игровой индустрии с 2008 года. Руководил продуктовым подразделением из 60 с лишним человек в Nival, участвовал в переходе Arkadium с Flash на HTML5. Сооснователь Nord Beaver, где команда выросла до 80 человек.",
   mission: "Помогаем создателям игр зарабатывать на том, что они уже создали, и находить партнёров для следующего проекта.",
-  contactTitle: "Что обсудим?", contactText: "Расскажите, что у вас есть или что вы ищете, кто принимает решение и каков масштаб сделки. В ответ предложим следующий шаг или объясним, почему задача нам не подходит.",
+  contactTitle: "Что обсудим?", contactText: "Берёмся за лицензионные сделки, разработку целой игры с партнёром и запуск пилотов с бюджетом. Расскажите, что у вас есть, кого вы ищете и кто принимает решение. Предложим следующий шаг или объясним, почему задача нам не подходит.",
   warning: "Для начала достаточно короткого описания. Не присылайте код, закрытые ссылки и конфиденциальные материалы.",
   form: {
     name: "Имя", email: "Рабочая почта", company: "Компания или студия", project: "Задача", details: "Какой результат вы хотите получить?", budget: "Сумма сделки или бюджет", timeline: "Срок принятия решения", optional: "необязательно", select: "Выберите задачу", min: "Минимум 20 символов",
     projects: ["Получить исходный код или данные", "Выдать лицензию на архив игры", "Выбрать студию разработки", "Найти издателя или партнёра по правам", "Запустить игровой бизнес"],
     consent: "Разрешаю Nuts.bid использовать эти данные для ответа на запрос.", submit: "Отправить запрос", sending: "Отправляем…", success: "Запрос получен. Ответим по почте.", error: "Не удалось отправить запрос. Напишите на hello@nuts.bid."
   },
-  cookie: {text: "Разрешить сбор статистики в Google Analytics?", accept: "Разрешить", decline: "Отклонить", settings: "Настройки аналитики"},
+  cookie: {text: "Разрешить Google Analytics?", accept: "Разрешить", decline: "Отклонить", settings: "Настройки аналитики"},
   privacyLink: "Конфиденциальность", replay: "Повторить забег белки", games: "Игровая лаборатория", back: "Назад на Nuts.bid",
   privacy: {
     title: "Политика конфиденциальности", updated: "22 декабря 2026 года",
@@ -156,7 +156,7 @@ const sq = {
     {
       id: "code", label: "Licencim kodi", title: "Licenconi kodin dhe të dhënat e lojës",
       body: "Një laborator kërkon shembuj realë gabimesh dhe historikun e korrigjimeve. Një studio i ka në arkivin e një projekti të mbyllur. Verifikojmë çfarë ruhet, kush zotëron të drejtat dhe si do të përdoren materialet.",
-      result: "Një inventar, lista e përjashtimeve dhe një plan që pronari të miratojë një mostër para negociatave për licencën e plotë.",
+      result: "Blerësit i gjejmë projekte të përshtatshme, ndërsa pronarit të arkivit i gjejmë blerës të interesuar. Përcaktojmë çfarë përfshihet dhe çfarë përjashtohet. Një mostër ndahet vetëm me miratimin e pronarit.",
       actions: [["source", "Kërkoj kod"], ["license", "Kam një arkiv"]]
     },
     {
@@ -194,14 +194,14 @@ const sq = {
   about: "Kush i drejton negociatat", founder: "Kirill Goncharik",
   bio: "Kirill punon në industrinë e lojërave që nga viti 2008. Drejtoi një ekip produkti prej mbi 60 vetash në Nival, ndihmoi Arkadium të kalonte nga Flash në HTML5 dhe bashkëthemeloi Nord Beaver, ku ekipi u rrit deri në 80 veta.",
   mission: "Ndihmojmë krijuesit e lojërave të fitojnë më shumë nga puna e tyre dhe të gjejnë partnerët për projektin tjetër.",
-  contactTitle: "Çfarë propozojmë?", contactText: "Na tregoni çfarë zotëroni ose kërkoni, kush vendos dhe përmasat e projektit. Do të propozojmë hapin tjetër ose do t’ju shpjegojmë pse nuk mund të ndihmojmë.",
+  contactTitle: "Për çfarë do të flasim?", contactText: "Merremi me licenca, prodhimin e një loje të plotë me partnerë dhe prova të financuara. Na tregoni çfarë zotëroni ose kërkoni, kush vendos dhe përmasat e projektit. Do të propozojmë hapin tjetër ose do t’ju shpjegojmë pse nuk mund të ndihmojmë.",
   warning: "Mjafton një përshkrim i shkurtër. Mos dërgoni kod, lidhje private ose dokumente konfidenciale.",
   form: {
     name: "Emri", email: "Email i punës", company: "Kompania ose studioja", project: "Qëllimi", details: "Çfarë rezultati kërkoni?", budget: "Vlera ose buxheti", timeline: "Afati i vendimit", optional: "opsionale", select: "Zgjidhni qëllimin", min: "Të paktën 20 karaktere",
     projects: ["Të gjej kod ose të dhëna", "Të jap me licencë një arkiv", "Të gjej një studio zhvillimi", "Të gjej një botues ose partner licence", "Të nis një biznes"],
     consent: "Pranoj që Nuts.bid të përdorë këto të dhëna për t’iu përgjigjur kërkesës sime.", submit: "Dërgo kërkesën", sending: "Po dërgohet…", success: "Kërkesa u mor. Do t’ju përgjigjemi me email.", error: "Dërgimi dështoi. Na shkruani te hello@nuts.bid."
   },
-  cookie: {text: "Lejoni mbledhjen e statistikave me Google Analytics?", accept: "Lejo", decline: "Refuzo", settings: "Cilësimet e statistikave"},
+  cookie: {text: "Lejoni Google Analytics?", accept: "Lejo", decline: "Refuzo", settings: "Cilësimet e statistikave"},
   privacyLink: "Privatësia", replay: "Riluaj ketrin", games: "Laboratori i lojërave", back: "Kthehu te Nuts.bid",
   privacy: {
     title: "Politika e privatësisë", updated: "22 dhjetor 2026",
