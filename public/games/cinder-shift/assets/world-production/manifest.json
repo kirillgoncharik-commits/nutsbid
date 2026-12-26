@@ -31,6 +31,9 @@
       "sha256": "c5ac18bf855d021f806a897d409224db54e2097c6d41086a476cb2d0368fe098",
       "width": 1536,
       "height": 1024
+    },
+    "campaign-endings.mjs": {
+      "sha256": "1a45ae495798491b523cee0b3828bb48be34d52d80a091d912c97d43ca0007f9"
     }
   },
   "atlas": {
@@ -3551,6 +3554,43 @@
       "file": "YU05.png",
       "sha256": "e9e5e2d9e6387592e7aad3e53cafefdc753aad9e1fcc47e1f550a26dcb908d20",
       "bytes": 33577
+    }
+  },
+  "endings": {
+    "r01": {
+      "file": "ending-r01.png",
+      "sha256": "235b833e4dd4d91febfd2339092640b4423b45e5e554f872ec40cfc5405d00aa",
+      "bytes": 34783,
+      "source": "campaign-endings.mjs",
+      "background": "base-regulator.png",
+      "frames": [
+        "door-open",
+        "regulator-core-destroyed"
+      ]
+    },
+    "c02-small-world": {
+      "file": "ending-c02-small-world.png",
+      "sha256": "c9489cbc5a6fcd8242d68a51a05d707d9e114a2098635625d5ec927e3cba02d8",
+      "bytes": 32054,
+      "source": "campaign-endings.mjs",
+      "background": "SW05.png",
+      "frames": [
+        "SW05-beacon",
+        "contact-locked",
+        "contact-locked",
+        "contact-locked"
+      ]
+    },
+    "c03-adriatic-1986": {
+      "file": "ending-c03-adriatic-1986.png",
+      "sha256": "f7a9cf82829fc5ddc42a20a1bc4ead9ccedae69272cc6a7972989355a00be6e5",
+      "bytes": 31464,
+      "source": "campaign-endings.mjs",
+      "background": "YU05.png",
+      "frames": [
+        "YU05-antenna",
+        "transmitter-restored"
+      ]
     }
   },
   "materials": {
